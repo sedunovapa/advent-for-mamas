@@ -299,8 +299,8 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 (function () {
   var grid = document.querySelector(".grid");
   var mobile = window.matchMedia("(max-width: 640px)").matches;
-  var counts = mobile ? [2, 3, 4, 5, 5, 5, 4, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 3];
-  var widths = mobile ? [36, 46, 56, 68, 80, 92, 80, 56, 22] : [16, 26, 36, 46, 56, 66, 78, 34];
+  var counts = mobile ? [2, 3, 4, 4, 5, 4, 2, 5, 1, 1] : [1, 2, 3, 4, 5, 6, 7, 3];
+  var widths = mobile ? [38, 56, 74, 74, 92, 74, 38, 92, 20, 20] : [16, 26, 36, 46, 56, 66, 78, 34];
   var sizes = [];
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
