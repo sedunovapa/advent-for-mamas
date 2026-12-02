@@ -101,9 +101,50 @@
     .strand__dot { position: absolute; left: -1.5px; width: 4px; height: 4px; border-radius: 50%; background: #FFE8C2; box-shadow: 0 0 6px 2px #FFD9A8aa; animation: twinkle 2.4s ease-in-out infinite alternate; }
     .strand__star { position: absolute; left: -15px; top: 100%; margin-top: -4px; filter: drop-shadow(0 0 6px #FFD9A8); animation: twinkle 2.4s ease-in-out infinite alternate; }
     .strand { animation: sway 9s ease-in-out infinite alternate; }
+    body { background: #1D1A26; background-attachment: scroll; }
+    .bokeh { display: none; }
+    .snow span { background: #F6EFE6; box-shadow: none; opacity: 0.6; }
+    .confetti, .confetti-burst { box-shadow: none; }
+    .sparkle { box-shadow: none; background: #FFF6EC; }
+    .gift__box { filter: url(#hand); }
+    .gift__body, .gift__lid, .gift__ribbon-v, .gift__ribbon-h, .gift__bow i, .gift__bow::after, .gift__tag { box-shadow: none; }
+    .gift__body, .gift__lid { border-width: 3px; }
+    .gift__body { border-radius: 2px; }
+    .gift__lid { border-radius: 2px; }
+    .tier .gift__box { filter: url(#hand); }
+    .tier .gift__body, .tier .gift__lid { box-shadow: none; }
+    .gift.is-opened .gift__box { filter: url(#hand) brightness(0.6); }
+    .gift--c1 { --box-light: #F2A27E; --lid-light: #F8BFA3; --ribbon: #FFF6EC; --ribbon-dark: #E7CDB0; }
+    .gift--c2 { --box-light: #B5A6D9; --lid-light: #CFC4E8; --ribbon: #FFF6EC; --ribbon-dark: #E7CDB0; }
+    .gift--c3 { --box-light: #8F7FD6; --lid-light: #A899E0; --ribbon: #F2A27E; --ribbon-dark: #D98560; }
+    .gift--c4 { --box-light: #E9C9A0; --lid-light: #F3DDBF; --ribbon: #A8452A; --ribbon-dark: #7F3218; }
+    .gift--c5 { --box-light: #D6CCF2; --lid-light: #E6E0F8; --ribbon: #FFF6EC; --ribbon-dark: #E7CDB0; }
+    .gift--c6 { --box-light: #C8694A; --lid-light: #DD8A6E; --ribbon: #F6E7D2; --ribbon-dark: #E0C7A7; }
+    .gift--c1 .gift__body, .gift--c2 .gift__body, .gift--c3 .gift__body, .gift--c4 .gift__body, .gift--c5 .gift__body, .gift--c6 .gift__body { border-color: #2A2537; }
+    .gift__body, .gift__lid { border-color: #2A2537; }
+    .gift--c1 { --pat: radial-gradient(circle, #FFF6ECcc 2.5px, transparent 3px); }
+    .gift--c2 { --pat: radial-gradient(circle, #FFF6ECcc 2.5px, transparent 3px); }
+    .gift--c3 { --pat: radial-gradient(circle, #FFF6ECcc 2.5px, transparent 3px); }
+    .gift--c4 { --pat: repeating-linear-gradient(90deg, #2A253766 0 5px, transparent 5px 14px); }
+    .gift--c5 { --pat: radial-gradient(circle, #8F7FD6aa 2.5px, transparent 3px); }
+    .gift--c6 { --pat: radial-gradient(circle, #FFF6ECcc 2.5px, transparent 3px); }
+    dialog { background: #FFF6EC; border: 3px solid #2A2537; box-shadow: none; }
+    dialog::backdrop { background: #1D1A26d9; backdrop-filter: none; }
+    dialog .dialog-heart { filter: none; animation: none; }
+    dialog button { box-shadow: none; }
+    .footer__link { color: #F2A27E; }
+    .top-decor .garland-v2__wire { filter: url(#hand); }
+    .garland-v2__bulb { filter: drop-shadow(0 0 4px #FFD9A8); }
+    .deco__item { filter: url(#hand); opacity: 0.5; }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
   <div class="bokeh" aria-hidden="true"></div>
   <div class="snow" aria-hidden="true"></div>
   <div class="confetti-layer" aria-hidden="true"></div>
