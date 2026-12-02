@@ -286,7 +286,7 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 <style>
   .light { r: 7; }
   .light--extra { animation: twinkle 1.6s ease-in-out infinite alternate; }
-  .grid { display:flex !important; flex-direction:column; align-items:center; gap:16px; padding-top:8px; }
+  @media (min-width: 641px) { .grid { display:flex !important; flex-direction:column; align-items:center; gap:16px; padding-top:8px; } }
   .tier { display:flex; justify-content:center; align-items:flex-end; gap:12px; width:100%; }
   .tier .gift { min-width:0; }
   .tier .gift__box { filter: drop-shadow(0 0 7px #ffe2a0b3) drop-shadow(0 0 2px #fff3c4); }
@@ -299,46 +299,61 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 (function () {
   var grid = document.querySelector(".grid");
   var mobile = window.matchMedia("(max-width: 640px)").matches;
-  var counts = mobile ? [1, 2, 2, 3, 3, 4, 5, 4, 3, 2, 1, 1] : [1, 2, 3, 4, 5, 6, 7, 3];
-  var widths = mobile ? [19, 38, 48, 45, 57, 60, 95, 76, 45, 38, 19, 19] : [16, 26, 36, 46, 56, 66, 78, 34];
-  var sizes = [];
+  var palette = [1, 2, 3, 4, 5, 6];
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  function colorRows(rows) {
+    var prevRow = [];
+    rows.forEach(function (boxes) {
+      var row = [];
+      boxes.forEach(function (b, bi) {
+        var forbidden = [];
+        if (bi > 0) forbidden.push(row[bi - 1]);
+        if (prevRow.length) {
+          var center = Math.round(((bi + 0.5) * prevRow.length) / boxes.length - 0.5);
+          [center - 1, center, center + 1].forEach(function (j) {
+            if (j >= 0 && j < prevRow.length) forbidden.push(prevRow[j]);
+          });
+        }
+        var options = palette.filter(function (c) { return forbidden.indexOf(c) < 0; });
+        if (!options.length) options = palette.filter(function (c) { return c !== row[bi - 1]; });
+        var pick = options[Math.floor(rnd() * options.length)];
+        row.push(pick);
+        b.className = b.className.replace(/gift--c\d/, "gift--c" + pick);
+      });
+      prevRow = row;
+    });
+  }
+
   var kids = Array.prototype.slice.call(grid.children);
+
+  if (mobile) {
+    var cols = window.innerWidth <= 380 ? 3 : 4;
+    var rows = [];
+    for (var i = 0; i < kids.length; i += cols) rows.push(kids.slice(i, i + cols));
+    colorRows(rows);
+    return;
+  }
+
+  var counts = [1, 2, 3, 4, 5, 6, 7, 3];
+  var widths = [16, 26, 36, 46, 56, 66, 78, 34];
   grid.innerHTML = "";
+  var tiers = [];
   counts.forEach(function (n, i) {
     var tier = document.createElement("div");
     tier.className = "tier";
     tier.style.width = widths[i] + "%";
-    kids.splice(0, n).forEach(function (k) {
-      k.style.flex = mobile ? "1 1 0" : (0.55 + rnd() * 0.9).toFixed(2) + " 1 0";
+    var group = kids.splice(0, n);
+    group.forEach(function (k) {
+      k.style.flex = (0.55 + rnd() * 0.9).toFixed(2) + " 1 0";
       k.style.transform = "rotate(" + (rnd() * 10 - 5).toFixed(1) + "deg) translateY(" + (rnd() * 14 - 7).toFixed(0) + "px)";
       tier.appendChild(k);
     });
     grid.appendChild(tier);
+    tiers.push(group);
   });
-  var palette = [1, 2, 3, 4, 5, 6];
-  var prevRow = [];
-  grid.querySelectorAll(".tier").forEach(function (tier) {
-    var boxes = Array.prototype.slice.call(tier.querySelectorAll(".gift"));
-    var row = [];
-    boxes.forEach(function (b, bi) {
-      var forbidden = [];
-      if (bi > 0) forbidden.push(row[bi - 1]);
-      if (prevRow.length) {
-        var center = Math.round(((bi + 0.5) * prevRow.length) / boxes.length - 0.5);
-        [center - 1, center, center + 1].forEach(function (j) {
-          if (j >= 0 && j < prevRow.length) forbidden.push(prevRow[j]);
-        });
-      }
-      var options = palette.filter(function (c) { return forbidden.indexOf(c) < 0; });
-      if (!options.length) options = palette.filter(function (c) { return c !== row[bi - 1]; });
-      var pick = options[Math.floor(rnd() * options.length)];
-      row.push(pick);
-      b.className = b.className.replace(/gift--c\d/, "gift--c" + pick);
-    });
-    prevRow = row;
-  });
+  colorRows(tiers);
   for (var s = 0; s < 40; s++) {
     var sp = document.createElement("span");
     sp.className = "sparkle";
