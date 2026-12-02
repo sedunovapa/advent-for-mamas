@@ -398,6 +398,7 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 })();
 </script>
 <style>
+  @media (max-width: 640px) { .gift--tall, .gift--wide { aspect-ratio: 1 / 1.06; } }
   .tier .gift__box { filter: url(#hand); }
   .tier .gift__body, .tier .gift__lid { box-shadow: none; }
   .tier .gift.is-opened .gift__box { filter: url(#hand) brightness(0.6); }
