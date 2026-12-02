@@ -327,7 +327,7 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 <style>
   .light { r: 7; }
   .light--extra { animation: twinkle 1.6s ease-in-out infinite alternate; }
-  @media (min-width: 641px) { .grid { display:flex !important; flex-direction:column; align-items:center; gap:16px; padding-top:8px; } }
+  .grid { display:flex !important; flex-direction:column; align-items:center; gap:16px; padding-top:8px; }
   .tier { display:flex; justify-content:center; align-items:flex-end; gap:12px; width:100%; }
   .tier .gift { min-width:0; }
   .tier .gift__box { filter: drop-shadow(0 0 7px #ffe2a0b3) drop-shadow(0 0 2px #fff3c4); }
@@ -339,7 +339,6 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
 <script>
 (function () {
   var grid = document.querySelector(".grid");
-  var mobile = window.matchMedia("(max-width: 640px)").matches;
   var palette = [1, 2, 3, 4, 5, 6];
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -368,14 +367,6 @@ const grid=document.querySelector(".grid"),dialog=document.querySelector("dialog
   }
 
   var kids = Array.prototype.slice.call(grid.children);
-
-  if (mobile) {
-    var cols = window.innerWidth <= 380 ? 3 : 4;
-    var rows = [];
-    for (var i = 0; i < kids.length; i += cols) rows.push(kids.slice(i, i + cols));
-    colorRows(rows);
-    return;
-  }
 
   var counts = [1, 2, 3, 4, 5, 6, 7, 3];
   var widths = [16, 26, 36, 46, 56, 66, 78, 34];
