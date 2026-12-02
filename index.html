@@ -63,6 +63,29 @@
     @media (prefers-reduced-motion: reduce) {
       .strand, .garland-v2__bulb { animation: none; }
     }
+    .gift__body, .gift__lid, .gift__ribbon-v, .gift__ribbon-h, .gift__bow i, .gift__bow::after { box-shadow: none; }
+    .gift__body {
+      background-image: var(--pat), linear-gradient(var(--box-light), var(--box-light));
+      background-size: var(--pat-size, 20px 20px), 100% 100%;
+      background-color: transparent;
+      border: 2px solid #2A2537;
+      border-radius: 6px;
+    }
+    .gift__lid {
+      background: var(--lid-light);
+      border: 2px solid #2A2537;
+      border-radius: 6px;
+    }
+    .gift__ribbon-v, .gift__ribbon-h { background: var(--ribbon); }
+    .gift__bow i { background: var(--ribbon); border: 2px solid #2A2537; }
+    .gift__bow::after { background: var(--ribbon-dark); border: 2px solid #2A2537; }
+    .gift__tag { border: 2px solid #2A2537; box-shadow: none; }
+    .gift--c1 { --pat: radial-gradient(circle, #FFFAF3c0 2.5px, transparent 3px); --pat-size: 16px 16px; }
+    .gift--c2 { --pat: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z' fill='%23FFFAF3c0'/></svg>"); --pat-size: 24px 24px; }
+    .gift--c3 { --pat: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M12 20C4 14 3 10 6 7c2.5-2.5 5 0 6 2 1-2 3.5-4.5 6-2 3 3 2 7-6 13z' fill='%23FFFAF3c0'/></svg>"); --pat-size: 24px 24px; }
+    .gift--c4 { --pat: repeating-linear-gradient(90deg, #FFFAF366 0 6px, transparent 6px 16px); --pat-size: 100% 100%; }
+    .gift--c5 { --pat: radial-gradient(circle, #FFFAF3c0 2px, transparent 2.5px); --pat-size: 12px 12px; }
+    .gift--c6 { --pat: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z' fill='%23FFFAF3c0'/></svg>"); --pat-size: 24px 24px; }
   </style>
 </head>
 <body>
